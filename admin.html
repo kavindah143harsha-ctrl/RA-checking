@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Royal Arena - Slot Manager</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-primary: #050505;
+      --bg-secondary: #0b0f19;
+      --bg-card: rgba(15, 21, 36, 0.72);
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --neon-blue: #00d2ff;
+      --neon-blue-dim: rgba(0, 210, 255, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-neon: rgba(0, 210, 255, 0.35);
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(0, 210, 255, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                  var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.55;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .admin-wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .glass-card {
+        padding: 2.25rem;
+      }
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(0, 210, 255, 0.15));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-primary);
+      font-size: 1.1rem;
+    }
+
+    .brand-title {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, #b58d20 100%);
+      color: #050505;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-glass);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .form-label i {
+      color: var(--gold-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(5, 5, 5, 0.75);
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.14);
+    }
+
+    .alert {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-error {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .alert-info {
+      background: var(--neon-blue-dim);
+      border: 1px solid var(--border-neon);
+      color: var(--neon-blue);
+    }
+
+    .alert-success {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    /* Dashboard Controls */
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    @media (min-width: 640px) {
+      .controls-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .quick-days {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quick-day-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quick-day-btn.active,
+    .quick-day-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+      background: var(--neon-blue-dim);
+    }
+
+    /* Table */
+    .slot-table-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      background: rgba(5, 5, 5, 0.55);
+      margin-bottom: 1.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      padding: 0.85rem 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    tbody td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-glass);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-available {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .badge-booked {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .toggle-btn {
+      min-height: 36px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .toggle-btn.to-booked {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .toggle-btn.to-booked:hover:not(:disabled) {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .toggle-btn.to-available {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .toggle-btn.to-available:hover:not(:disabled) {
+      background: #10b981;
+      color: #050505;
+    }
+
+    .bulk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .admin-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <!-- Top Brand Header -->
+    <div class="brand-bar">
+      <a href="booking.html" class="brand-logo">
+        <div class="brand-mark"><i class="fa-solid fa-crown"></i></div>
+        <div>
+          <span class="brand-title">Royal Arena Admin</span>
+          <span class="brand-sub">Single-Room Slot Manager</span>
+        </div>
+      </a>
+
+      <div style="display: flex; gap: 0.6rem; align-items: center;">
+        <a href="booking.html" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Booking Page
+        </a>
+        <button type="button" id="signOutBtn" class="btn btn-outline btn-sm hidden">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Config Warning (shown only if placeholders are not replaced yet) -->
+    <div id="configNotice" class="alert alert-info">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>Add your Firebase project config inside <strong>admin.html</strong> before signing in.</span>
+    </div>
+
+    <!-- Loading Auth State -->
+    <div id="authLoadingCard" class="glass-card" style="text-align: center; padding: 3rem 1.5rem;">
+      <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 1.75rem; color: var(--neon-blue); margin-bottom: 0.75rem;"></i>
+      <p style="color: var(--text-secondary); font-size: 0.92rem;">Connecting to Royal Arena Firebase...</p>
+    </div>
+
+    <!-- View 1: Admin Email/Password Sign-In -->
+    <section id="loginCard" class="glass-card hidden" aria-label="Admin Sign In">
+      <h1 style="font-size: 1.6rem; margin-bottom: 0.35rem;">Owner Sign In</h1>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+        Sign in with your Firebase Authentication admin email and password to manage daily slot availability.
+      </p>
+
+      <div id="loginError" class="alert alert-error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="loginErrorText">Invalid credentials.</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminEmail" class="form-label">
+            <i class="fa-regular fa-envelope"></i> Admin Email
+          </label>
+          <input type="email" id="adminEmail" class="form-control" placeholder="admin@royalarena.lk" autocomplete="email" required />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.35rem;">
+          <label for="adminPassword" class="form-label">
+            <i class="fa-solid fa-lock"></i> Password
+          </label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-gold" style="width: 100%;">
+          <i class="fa-solid fa-shield-halved"></i> Sign In to Slot Manager
+        </button>
+      </form>
+    </section>
+
+    <!-- View 2: Authenticated Admin Slot Manager -->
+    <section id="dashboardCard" class="glass-card hidden" aria-label="Slot Availability Manager">
+      <div class="controls-row">
+        <div>
+          <label for="adminDatePicker" class="form-label" style="margin-bottom: 0.45rem;">
+            <i class="fa-regular fa-calendar"></i> Select Date
+          </label>
+          <input type="date" id="adminDatePicker" class="form-control" style="max-width: 220px;" />
+        </div>
+
+        <div>
+          <span class="form-label" style="margin-bottom: 0.45rem;">
+            <i class="fa-solid fa-bolt"></i> Quick Jump
+          </span>
+          <div class="quick-days">
+            <button type="button" class="quick-day-btn" data-offset="-1">Yesterday</button>
+            <button type="button" class="quick-day-btn active" data-offset="0">Today</button>
+            <button type="button" class="quick-day-btn" data-offset="1">Tomorrow</button>
+            <button type="button" class="quick-day-btn" data-offset="2">+2 Days</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashStatusAlert" class="alert">
+        <i id="dashStatusIcon" class="fa-solid fa-circle-check"></i>
+        <span id="dashStatusText"></span>
+      </div>
+
+      <div class="slot-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time Slot</th>
+              <th>Status</th>
+              <th class="text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminSlotsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="bulk-actions">
+        <span id="adminUserLabel" class="admin-meta"></span>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button type="button" id="markAllAvailableBtn" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-check-double"></i> Set All Available
+          </button>
+          <button type="button" id="markAllBookedBtn" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-lock"></i> Set All Booked
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    /* ========================================================================
+       1. FIREBASE CONFIGURATION (Must match the project in assets/js/main.js)
+       Replace the placeholder strings below with your Firebase Console config.
+       ======================================================================== */
+    const firebaseConfig = {
+    apiKey: "AIzaSyCp9RDJnugNA3bA7jr7qoVMhvEGkI2IZQ4",
+    authDomain: "test-8c114.firebaseapp.com",
+    projectId: "test-8c114",
+    storageBucket: "test-8c114.firebasestorage.app",
+    messagingSenderId: "535506551928",
+    appId: "1:535506551928:web:9cbbd8ecd6ecb599fa998d"
+    };
+
+    
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const TIME_SLOTS = [
+      "10:00 AM - 12:30 PM",
+      "12:30 PM - 03:00 PM",
+      "03:00 PM - 05:30 PM",
+      "05:30 PM - 08:00 PM",
+      "08:00 PM - 10:30 PM"
+    ];
+
+    const configNotice = document.getElementById("configNotice");
+    const authLoadingCard = document.getElementById("authLoadingCard");
+    const loginCard = document.getElementById("loginCard");
+    const dashboardCard = document.getElementById("dashboardCard");
+    const signOutBtn = document.getElementById("signOutBtn");
+
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const loginErrorText = document.getElementById("loginErrorText");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+
+    const datePicker = document.getElementById("adminDatePicker");
+    const quickDayBtns = [...document.querySelectorAll(".quick-day-btn")];
+    const adminSlotsBody = document.getElementById("adminSlotsBody");
+    const adminUserLabel = document.getElementById("adminUserLabel");
+    const dashStatusAlert = document.getElementById("dashStatusAlert");
+    const dashStatusIcon = document.getElementById("dashStatusIcon");
+    const dashStatusText = document.getElementById("dashStatusText");
+    const markAllAvailableBtn = document.getElementById("markAllAvailableBtn");
+    const markAllBookedBtn = document.getElementById("markAllBookedBtn");
+
+    const isConfigured =
+      FIREBASE_CONFIG.apiKey &&
+      FIREBASE_CONFIG.projectId &&
+      !FIREBASE_CONFIG.apiKey.includes("YOUR_") &&
+      !FIREBASE_CONFIG.projectId.includes("YOUR_");
+
+    if (!isConfigured) {
+      configNotice.classList.add("show");
+      authLoadingCard.classList.add("hidden");
+      loginCard.classList.remove("hidden");
+      loginSubmitBtn.disabled = true;
+    }
+
+    function toISODate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDateISOByOffset(offset) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offset);
+      return toISODate(d);
+    }
+
+    function showDashAlert(type, message) {
+      dashStatusAlert.className = `alert show ${type === "error" ? "alert-error" : "alert-success"}`;
+      dashStatusIcon.className = `fa-solid ${type === "error" ? "fa-circle-exclamation" : "fa-circle-check"}`;
+      dashStatusText.textContent = message;
+    }
+
+    function hideDashAlert() {
+      dashStatusAlert.classList.remove("show");
+    }
+
+    if (isConfigured) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      let currentBookedSet = new Set();
+      let isSaving = false;
+
+      datePicker.value = getDateISOByOffset(0);
+
+      function syncQuickDayActive() {
+        const val = datePicker.value;
+        quickDayBtns.forEach((btn) => {
+          const offset = Number(btn.dataset.offset);
+          btn.classList.toggle("active", getDateISOByOffset(offset) === val);
+        });
+      }
+
+      function renderSlotsTable() {
+        adminSlotsBody.innerHTML = "";
+
+        TIME_SLOTS.forEach((slot) => {
+          const isBooked = currentBookedSet.has(slot);
+          const tr = document.createElement("tr");
+
+          tr.innerHTML = `
+            <td style="font-weight: 600;">${slot}</td>
+            <td>
+              <span class="badge ${isBooked ? "badge-booked" : "badge-available"}">
+                <i class="fa-solid ${isBooked ? "fa-lock" : "fa-check"}"></i>
+                ${isBooked ? "Booked" : "Available"}
+              </span>
+            </td>
+            <td class="text-right">
+              <button
+                type="button"
+                class="toggle-btn ${isBooked ? "to-available" : "to-booked"}"
+                ${isSaving ? "disabled" : ""}
+              >
+                ${isBooked ? "Mark Available" : "Mark Booked"}
+              </button>
+            </td>
+          `;
+
+          const toggleBtn = tr.querySelector(".toggle-btn");
+          toggleBtn.addEventListener("click", async () => {
+            if (isSaving) return;
+            const nextSet = new Set(currentBookedSet);
+            if (isBooked) nextSet.delete(slot);
+            else nextSet.add(slot);
+            await saveSlotsForDate(datePicker.value, nextSet);
+          });
+
+          adminSlotsBody.appendChild(tr);
+        });
+      }
+
+      async function loadSlotsForDate(isoDate) {
+        if (!isoDate) return;
+        hideDashAlert();
+        syncQuickDayActive();
+
+        adminSlotsBody.innerHTML = `
+          <tr>
+            <td colspan="3" style="text-align: center; color: var(--text-secondary); padding: 1.5rem;">
+              <i class="fa-solid fa-circle-notch fa-spin"></i> Loading slots for ${isoDate}...
+            </td>
+          </tr>
+        `;
+
+        try {
+          const snap = await getDoc(doc(db, "availability", isoDate));
+          if (!snap.exists()) {
+            currentBookedSet = new Set();
+          } else {
+            const data = snap.data();
+            const list = Array.isArray(data?.bookedSlots) ? data.bookedSlots : [];
+            currentBookedSet = new Set(list.filter((s) => TIME_SLOTS.includes(s)));
+          }
+          renderSlotsTable();
+        } catch (err) {
+          console.error(err);
+          currentBookedSet = new Set();
+          renderSlotsTable();
+          showDashAlert("error", "Could not load Firestore slots. Check your connection or security rules.");
+        }
+      }
+
+      async function saveSlotsForDate(isoDate, nextSet) {
+        if (!isoDate || isSaving) return;
+        isSaving = true;
+        renderSlotsTable();
+
+        const orderedBooked = TIME_SLOTS.filter((s) => nextSet.has(s));
+
+        try {
+          await setDoc(
+            doc(db, "availability", isoDate),
+            {
+              bookedSlots: orderedBooked,
+              updatedAt: serverTimestamp()
+            },
+            { merge: true }
+          );
+          currentBookedSet = nextSet;
+          showDashAlert("success", `Saved schedule for ${isoDate} (${orderedBooked.length} booked).`);
+        } catch (err) {
+          console.error(err);
+          showDashAlert("error", "Save failed. Make sure you are signed in and Firestore rules allow admin writes.");
+        } finally {
+          isSaving = false;
+          renderSlotsTable();
+        }
+      }
+
+      // Auth Observer
+      onAuthStateChanged(auth, (user) => {
+        authLoadingCard.classList.add("hidden");
+
+        if (user) {
+          loginCard.classList.add("hidden");
+          dashboardCard.classList.remove("hidden");
+          signOutBtn.classList.remove("hidden");
+          adminUserLabel.textContent = `Signed in as ${user.email}`;
+          loadSlotsForDate(datePicker.value);
+        } else {
+          dashboardCard.classList.add("hidden");
+          signOutBtn.classList.add("hidden");
+          loginCard.classList.remove("hidden");
+        }
+      });
+
+      // Sign-In Form Handler
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.classList.remove("show");
+
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Signing In...';
+
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+        } catch (err) {
+          console.error(err);
+          loginErrorText.textContent =
+            err.code === "auth/invalid-credential" || err.code === "auth/wrong-password"
+              ? "Incorrect email or password."
+              : "Sign-in failed. Verify your Firebase Auth settings.";
+          loginError.classList.add("show");
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Sign In to Slot Manager';
+        }
+      });
+
+      signOutBtn.addEventListener("click", () => signOut(auth));
+
+      datePicker.addEventListener("change", () => {
+        loadSlotsForDate(datePicker.value);
+      });
+
+      quickDayBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const offset = Number(btn.dataset.offset);
+          datePicker.value = getDateISOByOffset(offset);
+          loadSlotsForDate(datePicker.value);
+        });
+      });
+
+      markAllAvailableBtn.addEventListener("click", () => {
+        saveSlotsForDate(datePicker.value, new Set());
+      });
+
+      markAllBookedBtn.addEventListener("click", () => {
+        saveSlotsForDate(datePicker.value, new Set(TIME_SLOTS));
+      });
+    }
+  </script>
+</body>
+</html>

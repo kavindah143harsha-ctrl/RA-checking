@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Cinema |  Royal Arena - Badulla</title>
+  <meta name="description" content="Private 2.5-hour movie screening packages for 1, 2, 4, or 8 people with blockbuster cinema library in Badulla." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="page-transition"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i class="fa-solid fa-crown"></i></div>
+        <div class="brand-text">
+          <span class="brand-title"> Royal Arena</span>
+          <span class="brand-subtitle">Gaming &amp; Movies • Badulla</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="gaming.html" class="nav-link">Gaming</a>
+        <a href="movies.html" class="nav-link active">Movies</a>
+        <a href="booking.html" class="nav-link">Reservations</a>
+      </nav>
+
+      <a href="booking.html?service=Movie%20Package" class="btn btn-gold btn-sm nav-cta">
+        <i class="fa-solid fa-film"></i> Book Screening
+      </a>
+
+      <button id="mobileMenuToggle" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html" class="mobile-nav-link">Home <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="gaming.html" class="mobile-nav-link">PS5 Gaming <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="movies.html" class="mobile-nav-link active">Private Movies <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="booking.html" class="mobile-nav-link">Book Reservation <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="booking.html" class="btn btn-gold" style="margin-top: 0.75rem; width: 100%;">
+      <i class="fa-regular fa-calendar-check"></i> Book Arena Now
+    </a>
+  </div>
+
+  <main>
+    <!-- Movie Package Pricing -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <i class="fa-solid fa-ticket"></i> 2.5 Hours Private Screening
+          </div>
+          <h1 class="section-title">Private Cinema Packages</h1>
+          <p class="section-subtitle">
+            Your own theater room, giant screen, surround sound, and luxury seating—reserved exclusively for your party.
+          </p>
+        </div>
+
+        <div class="pricing-grid pricing-grid-4">
+          <!-- 1 Person -->
+          <div class="glass-panel pricing-card">
+            <div>
+              <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--neon-blue); font-weight: 700;">Solo Screening</span>
+              <h2 style="font-size: 1.45rem; margin-top: 0.25rem;">1 Person</h2>
+              <div class="movie-price-big">Rs. 1,200</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-couch"></i> Luxury Recliner Comfort</li>
+                <li><i class="fa-solid fa-volume-high"></i> Surround Audio</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=1%20Person" class="btn btn-outline btn-sm" style="width: 100%;">Book for 1</a>
+          </div>
+
+          <!-- 2 Persons -->
+          <div class="glass-panel pricing-card featured">
+            <span class="pricing-badge">Popular</span>
+            <div>
+              <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-primary); font-weight: 700;">Couple / Duo</span>
+              <h2 style="font-size: 1.45rem; margin-top: 0.25rem;">2 Persons</h2>
+              <div class="movie-price-big">Rs. 2,000</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-lock"></i> 100% Private Room</li>
+                <li><i class="fa-solid fa-film"></i> Any Movie Choice</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=2%20Persons" class="btn btn-gold btn-sm" style="width: 100%;">Book for 2</a>
+          </div>
+
+          <!-- 4 Persons -->
+          <div class="glass-panel pricing-card">
+            <div>
+              <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--neon-blue); font-weight: 700;">Friends / Family</span>
+              <h2 style="font-size: 1.45rem; margin-top: 0.25rem;">4 Persons</h2>
+              <div class="movie-price-big">Rs. 3,200</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-couch"></i> Spacious Lounge Area</li>
+                <li><i class="fa-solid fa-wifi"></i> Free High-Speed WiFi</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=4%20Persons" class="btn btn-outline btn-sm" style="width: 100%;">Book for 4</a>
+          </div>
+
+          <!-- 8 Persons -->
+          <div class="glass-panel pricing-card">
+            <div>
+              <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-primary); font-weight: 700;">VIP Group Party</span>
+              <h2 style="font-size: 1.45rem; margin-top: 0.25rem;">8 Persons</h2>
+              <div class="movie-price-big">Rs. 5,000</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-users"></i> Full Arena Capacity</li>
+                <li><i class="fa-solid fa-star"></i> Custom Movie Ready</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=8%20Persons" class="btn btn-neon btn-sm" style="width: 100%;">Book for 8</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Movies Grid -->
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow eyebrow-blue">
+            <i class="fa-solid fa-clapperboard"></i> Now Showing in Private 4K
+          </div>
+          <h2 class="section-title">Featured Movies</h2>
+          <p class="section-subtitle">
+            Select a blockbuster from our ready-to-play cinema vault to pre-fill your screening reservation.
+          </p>
+        </div>
+
+        <div class="media-grid">
+          <!-- 1 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #0f172a; --poster-glow: rgba(212, 175, 55, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Sci-Fi</span>
+                <span class="poster-tag">2014</span>
+              </div>
+              <i class="fa-solid fa-user-astronaut poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Interstellar</h3>
+                <p class="poster-sub">Christopher Nolan Epic</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Interstellar%20(2014)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #1e293b; --poster-glow: rgba(0, 210, 255, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Thriller</span>
+                <span class="poster-tag">2010</span>
+              </div>
+              <i class="fa-solid fa-cubes poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Inception</h3>
+                <p class="poster-sub">Mind-Bending Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Inception%20(2010)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #083344; --poster-glow: rgba(34, 211, 238, 0.38);">
+              <div class="poster-top">
+                <span class="poster-tag">Fantasy</span>
+                <span class="poster-tag">2009</span>
+              </div>
+              <i class="fa-solid fa-leaf poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Avatar</h3>
+                <p class="poster-sub">Visual Spectacle</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Avatar%20(2009)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #3b0764; --poster-glow: rgba(168, 85, 247, 0.38);">
+              <div class="poster-top">
+                <span class="poster-tag">Action</span>
+                <span class="poster-tag">2019</span>
+              </div>
+              <i class="fa-solid fa-bolt poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Avengers: Endgame</h3>
+                <p class="poster-sub">Marvel Blockbuster</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Avengers%3A%20Endgame%20(2019)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #450a0a; --poster-glow: rgba(239, 68, 68, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Superhero</span>
+                <span class="poster-tag">2021</span>
+              </div>
+              <i class="fa-solid fa-spider poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Spider-Man: No Way Home</h3>
+                <p class="poster-sub">Multiverse Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Spider-Man%3A%20No%20Way%20Home%20(2021)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #064e3b; --poster-glow: rgba(16, 185, 129, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Adventure</span>
+                <span class="poster-tag">2015</span>
+              </div>
+              <i class="fa-solid fa-paw poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Jurassic World</h3>
+                <p class="poster-sub">Sci-Fi Thrill Ride</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Jurassic%20World%20(2015)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #7c2d12; --poster-glow: rgba(251, 146, 60, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Aviation</span>
+                <span class="poster-tag">2022</span>
+              </div>
+              <i class="fa-solid fa-jet-fighter poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Top Gun: Maverick</h3>
+                <p class="poster-sub">High-Octane Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Top%20Gun%3A%20Maverick%20(2022)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #422006; --poster-glow: rgba(212, 175, 55, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Sci-Fi</span>
+                <span class="poster-tag">2023</span>
+              </div>
+              <i class="fa-solid fa-microchip poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Transformers: Rise of the Beasts</h3>
+                <p class="poster-sub">Blockbuster Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Transformers%3A%20Rise%20of%20the%20Beasts%20(2023)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #18181b; --poster-glow: rgba(220, 38, 38, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Crime Noir</span>
+                <span class="poster-tag">2022</span>
+              </div>
+              <i class="fa-solid fa-mask poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">The Batman</h3>
+                <p class="poster-sub">Mystery Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=The%20Batman%20(2022)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="media-card">
+            <div class="poster-art" style="--poster-c1: #172554; --poster-glow: rgba(59, 130, 246, 0.35);">
+              <div class="poster-top">
+                <span class="poster-tag">Espionage</span>
+                <span class="poster-tag">2018</span>
+              </div>
+              <i class="fa-solid fa-crosshairs poster-emblem"></i>
+              <div class="poster-bottom">
+                <h3 class="poster-title">Mission: Impossible – Fallout</h3>
+                <p class="poster-sub">Spy Thriller</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Mission%3A%20Impossible%20%E2%80%93%20Fallout%20(2018)" class="btn btn-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Custom Movie Request Notice -->
+        <div class="notice-box">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.65rem; color: var(--neon-blue); font-weight: 700; margin-bottom: 0.4rem;">
+              <i class="fa-solid fa-cloud-arrow-down"></i> Custom Cinema Concierge
+            </div>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.3rem;">Can't find your movie? Request custom downloads for any movie of your choice!</h3>
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">
+              Simply type your desired movie title when booking and our team will prepare it in high definition prior to your arrival.
+            </p>
+          </div>
+          <a href="booking.html?service=Movie%20Package&title=Custom%20Movie%20Request%3A%20" class="btn btn-neon" style="flex-shrink: 0;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Request &amp; Book Movie
+          </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <a href="booking.html?service=Movie%20Package" class="btn btn-gold">
+            <i class="fa-regular fa-calendar-check"></i> Proceed to Movie Reservation
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        &copy; 2025 <strong> Royal Arena (Gaming &amp; Movies)</strong> — Badulla.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="gaming.html">PS5 Gaming</a>
+        <a href="booking.html">Book Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="booking.html?service=Movie%20Package" class="floating-action" aria-label="Book Now via WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>Book Now</span>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

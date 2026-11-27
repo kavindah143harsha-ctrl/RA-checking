@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservations | Royal Arena - Badulla</title>
+  <meta name="description" content="Check daily room availability and book your PS5 gaming session, private movie screening, or VIP birthday party at Royal Arena, Badulla." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=9" />
+</head>
+<body>
+  <div class="page-transition"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i class="fa-solid fa-crown"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">Royal Arena</span>
+          <span class="brand-subtitle">Gaming &amp; Movies • Badulla</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="gaming.html" class="nav-link">Gaming</a>
+        <a href="movies.html" class="nav-link">Movies</a>
+        <a href="booking.html" class="nav-link active">Reservations</a>
+      </nav>
+
+      <a href="tel:+94706821331" class="btn btn-outline btn-sm nav-cta">
+        <i class="fa-solid fa-phone"></i> +94 70 682 1331
+      </a>
+
+      <button id="mobileMenuToggle" class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html" class="mobile-nav-link">Home <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="gaming.html" class="mobile-nav-link">PS5 Gaming <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="movies.html" class="mobile-nav-link">Private Movies <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="booking.html" class="mobile-nav-link active">Book Reservation <i class="fa-solid fa-chevron-right"></i></a>
+    <a href="booking.html" class="btn btn-gold" style="margin-top: 0.75rem; width: 100%;">
+      <i class="fa-regular fa-calendar-check"></i> Book Arena Now
+    </a>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <i class="fa-regular fa-calendar-check"></i> Live Lounge Schedule
+          </div>
+          <h1 class="section-title">Reserve Your Arena Slot</h1>
+          <p class="section-subtitle">
+            Check free time slots for our private lounge below, then complete your booking in 3 quick steps.
+          </p>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Left Column: Daily Availability Table + 3-Step Booking Form -->
+          <div class="booking-main-col">
+            <!-- Daily Slot Availability Section -->
+            <section class="glass-panel availability-card" aria-label="Daily Slot Availability">
+              <div class="availability-header">
+                <div>
+                  <h2 class="availability-title">
+                    <i class="fa-regular fa-clock"></i> Room Slot Availability
+                  </h2>
+                  <p class="availability-subtitle">
+                    View Yesterday through 2 days ahead. Tap any <strong>Available</strong> slot to pre-select it below.
+                  </p>
+                </div>
+
+                <!-- Day Switcher Controls (< Day >) -->
+                <div class="day-switcher" role="group" aria-label="Switch day">
+                  <button type="button" id="prevDayBtn" class="day-nav-btn" aria-label="Previous day">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <div class="day-display">
+                    <span id="selectedDayLabel" class="day-primary">Today</span>
+                    <span id="selectedDaySub" class="day-date"></span>
+                  </div>
+                  <button type="button" id="nextDayBtn" class="day-nav-btn" aria-label="Next day">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Two-Column Availability Table -->
+              <div class="availability-table-wrap">
+                <table class="availability-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Time Slot</th>
+                      <th scope="col" class="col-status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="availabilityTableBody"></tbody>
+                </table>
+              </div>
+
+              <div id="slotSelectionHint" class="slot-selection-hint" style="display: none;">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="slotSelectionHintText"></span>
+              </div>
+            </section>
+
+            <!-- 3-Step Reservation Wizard Form -->
+            <div class="glass-panel booking-card booking-wizard-card">
+              <!-- Book Now Description Above Booking Form -->
+              <div class="booking-form-intro">
+                <h2 class="booking-form-title">
+                  <i class="fa-regular fa-calendar-check"></i> Book Now
+                </h2>
+                <p class="booking-form-desc">
+                  Reserve our private single-room lounge in 3 quick steps. Enter your details, choose PS5 gaming, a private movie screening, or our birthday package, and confirm your time slot via WhatsApp.
+                </p>
+              </div>
+
+              <!-- Top Progress Stepper Bar -->
+              <div class="booking-stepper" role="tablist" aria-label="Booking Steps">
+                <div class="stepper-track" aria-hidden="true">
+                  <div id="stepperProgress" class="stepper-progress"></div>
+                </div>
+
+                <button type="button" class="stepper-item active" data-step="1" aria-selected="true">
+                  <span class="stepper-circle">
+                    <span class="step-number">1</span>
+                    <i class="fa-solid fa-check step-check-icon" aria-hidden="true"></i>
+                  </span>
+                  <span class="stepper-label">Your Details</span>
+                </button>
+
+                <button type="button" class="stepper-item" data-step="2" aria-selected="false" disabled>
+                  <span class="stepper-circle">
+                    <span class="step-number">2</span>
+                    <i class="fa-solid fa-check step-check-icon" aria-hidden="true"></i>
+                  </span>
+                  <span class="stepper-label">Select Experience</span>
+                </button>
+
+                <button type="button" class="stepper-item" data-step="3" aria-selected="false" disabled>
+                  <span class="stepper-circle">
+                    <span class="step-number">3</span>
+                    <i class="fa-solid fa-check step-check-icon" aria-hidden="true"></i>
+                  </span>
+                  <span class="stepper-label">Date &amp; Confirm</span>
+                </button>
+              </div>
+
+              <form id="reservationForm" class="wizard-form" novalidate>
+                <div class="wizard-steps-viewport">
+                  <!-- STEP 1: Your Details -->
+                  <div class="wizard-step active" data-step-panel="1">
+                    <div class="wizard-step-fields">
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="fullName" class="form-label">
+                            <i class="fa-solid fa-user"></i> Full Name
+                          </label>
+                          <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" autocomplete="name" required />
+                        </div>
+
+                        <div class="form-group">
+                          <label for="mobileNumber" class="form-label">
+                            <i class="fa-solid fa-mobile-screen"></i> WhatsApp / Phone Number
+                          </label>
+                          <input type="tel" id="mobileNumber" class="form-control" placeholder="e.g., 07X XXX XXXX" autocomplete="tel" required />
+                        </div>
+                      </div>
+
+                      <p id="step1Error" class="form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i> Please enter your Full Name and WhatsApp / Phone Number to continue.
+                      </p>
+                    </div>
+
+                    <div class="wizard-nav wizard-nav-end">
+                      <button type="button" id="step1NextBtn" class="btn btn-gold wizard-btn-primary">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- STEP 2: Select Experience -->
+                  <div class="wizard-step" data-step-panel="2">
+                    <div class="wizard-step-fields">
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="serviceType" class="form-label">
+                            <i class="fa-solid fa-layer-group"></i> Select Category
+                          </label>
+                          <select id="serviceType" class="form-control" required>
+                            <option value="" disabled selected>Choose an experience...</option>
+                            <option value="Gaming Session">PS5 Gaming</option>
+                            <option value="Movie Package">Private Movie Screening</option>
+                            <option value="Birthday Package">Birthday Package</option>
+                          </select>
+                        </div>
+
+                        <div class="form-group" id="durationGroup" style="display: none;">
+                          <label for="duration" class="form-label">
+                            <i class="fa-regular fa-clock"></i> Package Duration
+                          </label>
+                          <select id="duration" class="form-control"></select>
+                        </div>
+
+                        <div class="form-group" id="selectionTitleGroup" style="display: none;">
+                          <label for="selectionTitle" id="selectionTitleLabel" class="form-label">
+                            <i class="fa-solid fa-gamepad"></i> Preferred Game / Movie / Details
+                          </label>
+                          <input type="text" id="selectionTitle" class="form-control" placeholder="Specify your game, movie, or custom request" />
+                        </div>
+                      </div>
+
+                      <p id="step2Error" class="form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i> Please select an experience category before continuing.
+                      </p>
+                    </div>
+
+                    <div class="wizard-nav">
+                      <button type="button" class="btn btn-outline wizard-prev-btn" data-prev-step="1">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                      </button>
+                      <button type="button" id="step2NextBtn" class="btn btn-gold wizard-next-btn">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- STEP 3: Date & Confirm -->
+                  <div class="wizard-step" data-step-panel="3">
+                    <div class="wizard-step-fields">
+                      <div class="form-grid form-grid-2">
+                        <div class="form-group">
+                          <label for="preferredDate" class="form-label">
+                            <i class="fa-regular fa-calendar"></i> Preferred Date
+                          </label>
+                          <input type="date" id="preferredDate" class="form-control" required />
+                        </div>
+
+                        <div class="form-group">
+                          <label for="timeSlot" class="form-label">
+                            <i class="fa-solid fa-clock"></i> Time Slot
+                          </label>
+                          <select id="timeSlot" class="form-control" required>
+                            <option value="10:00 AM - 12:30 PM">10:00 AM - 12:30 PM</option>
+                            <option value="12:30 PM - 03:00 PM">12:30 PM - 03:00 PM</option>
+                            <option value="03:00 PM - 05:30 PM">03:00 PM - 05:30 PM</option>
+                            <option value="05:30 PM - 08:00 PM">05:30 PM - 08:00 PM</option>
+                            <option value="08:00 PM - 10:30 PM">08:00 PM - 10:30 PM</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-grid" style="margin-top: 1rem;">
+                        <div class="form-group">
+                          <label for="peopleCount" class="form-label">
+                            <i class="fa-solid fa-users"></i> Number of Guests
+                          </label>
+                          <select id="peopleCount" class="form-control" required></select>
+                        </div>
+
+                        <div class="form-group">
+                          <label for="additionalNotes" class="form-label">
+                            <i class="fa-regular fa-comment-dots"></i> Special Requests (Optional)
+                          </label>
+                          <textarea id="additionalNotes" class="form-control" placeholder="Any custom movie download request, controller count, or birthday decor theme..."></textarea>
+                        </div>
+                      </div>
+
+                      <p id="formError" class="form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i> Please select a Preferred Date, Time Slot, and Number of Guests.
+                      </p>
+                    </div>
+
+                    <div class="wizard-nav">
+                      <button type="button" class="btn btn-outline wizard-prev-btn" data-prev-step="2">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                      </button>
+                      <button type="submit" class="btn btn-gold wizard-next-btn">
+                        <i class="fa-regular fa-calendar-check"></i> Book Now
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Concierge Information Panel -->
+          <aside class="glass-panel summary-card">
+            <h2 style="font-size: 1.4rem; margin-bottom: 0.5rem;">Arena Concierge</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+              Private slots are allocated on a first-come basis. Submitting opens WhatsApp with your complete booking ticket pre-filled.
+            </p>
+
+            <div class="summary-row">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong style="display: block; font-size: 0.92rem;">Location</strong>
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">Royal Arena, Badulla</span>
+              </div>
+            </div>
+
+            <div class="summary-row">
+              <i class="fa-brands fa-whatsapp"></i>
+              <div>
+                <strong style="display: block; font-size: 0.92rem;">Direct Booking Hotline</strong>
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">+94 70 682 1331</span>
+              </div>
+            </div>
+
+            <div class="summary-row">
+              <i class="fa-solid fa-cake-candles"></i>
+              <div>
+                <strong style="display: block; font-size: 0.92rem;">Birthday Package Highlight</strong>
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">Rs. 5,500 — Guitar, JBL Karaoke, PS5 &amp; Pro Decor</span>
+              </div>
+            </div>
+
+            <div class="summary-row">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+              <div>
+                <strong style="display: block; font-size: 0.92rem;">Custom Movie Requests</strong>
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">Book at least 12 hours ahead for custom movie downloads.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Luxury 3-Column Corporate Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <div class="brand-mark"><i class="fa-solid fa-crown"></i></div>
+            <div class="brand-text">
+              <span class="brand-title">Royal Arena</span>
+              <span class="brand-subtitle">Gaming &amp; Movies • Badulla</span>
+            </div>
+          </a>
+          <p class="footer-bio">
+            Badulla's premier gaming lounge and private cinema—built for big screens, epic matches, and unforgettable VIP moments.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gaming.html">PS5 Gaming</a></li>
+            <li><a href="movies.html">Private Movies</a></li>
+            <li><a href="booking.html">Book via WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact &amp; Socials</h3>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Badulla, Sri Lanka</span>
+            </li>
+            <li>
+              <i class="fa-brands fa-whatsapp"></i>
+              <a href="https://wa.me/94706821331" target="_blank" rel="noopener noreferrer">+94 70 682 1331</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-envelope"></i>
+              <a href="mailto:hello@royalarena.lk">hello@royalarena.lk</a>
+            </li>
+          </ul>
+
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-btn" aria-label="TikTok" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong>Royal Arena (Gaming &amp; Movies)</strong> — Badulla. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=9"></script>
+</body>
+</html>
