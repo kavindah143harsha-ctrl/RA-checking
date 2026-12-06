@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel | Royal Arena - Slot Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Admin Panel | Royal Arena - Slot &amp; Games Manager</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230B0F19' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpath d='M15 41 L13 24 L24 33 L32 19 L40 33 L51 24 L49 41 Z' fill='%23D4AF37'/%3E%3Crect x='15' y='44' width='34' height='4' rx='2' fill='%23D4AF37'/%3E%3Ccircle cx='13' cy='21' r='2.6' fill='%23F3E5AB'/%3E%3Ccircle cx='32' cy='16' r='3' fill='%23F3E5AB'/%3E%3Ccircle cx='51' cy='21' r='2.6' fill='%23F3E5AB'/%3E%3C/svg%3E" />
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,6 +42,10 @@
       padding: 0;
     }
 
+    html {
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at 15% 0%, rgba(0, 210, 255, 0.08) 0%, transparent 45%),
@@ -51,10 +56,17 @@
       min-height: 100dvh;
       line-height: 1.55;
       padding: 1.25rem;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+    }
+
+    body.is-authenticated {
+      justify-content: flex-start;
+      padding-top: 1rem;
+      padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
     }
 
     h1, h2, h3 {
@@ -74,8 +86,9 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-glass);
       border-radius: 20px;
-      padding: 1.5rem;
+      padding: 1.25rem;
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      width: 100%;
     }
 
     @media (min-width: 640px) {
@@ -89,7 +102,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
       flex-wrap: wrap;
     }
 
@@ -104,6 +117,7 @@
     .brand-mark {
       width: 42px;
       height: 42px;
+      flex-shrink: 0;
       border-radius: 12px;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(0, 210, 255, 0.15));
       border: 1px solid var(--border-gold);
@@ -148,6 +162,7 @@
       font-size: 0.9rem;
       border: 1px solid transparent;
       cursor: pointer;
+      touch-action: manipulation;
       transition: all 0.2s ease;
       text-decoration: none;
     }
@@ -165,6 +180,17 @@
     .btn-gold:hover:not(:disabled) {
       filter: brightness(1.08);
       transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #ef4444;
+      color: #ffffff;
     }
 
     .btn-outline {
@@ -206,6 +232,8 @@
 
     .form-control {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 46px;
       padding: 0.7rem 0.95rem;
       border-radius: 10px;
@@ -220,6 +248,16 @@
       outline: none;
       border-color: var(--neon-blue);
       box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.14);
+    }
+
+    .form-control:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    select.form-control option {
+      background-color: #0b0f19;
+      color: #ffffff;
     }
 
     .alert {
@@ -252,6 +290,50 @@
       background: var(--green-bg);
       border: 1px solid var(--green-border);
       color: var(--green);
+    }
+
+    /* Isolated Scroll-Locked Views */
+    .admin-views-shell {
+      width: 100%;
+    }
+
+    .admin-view {
+      display: none;
+      animation: viewFadeIn 0.24s ease;
+    }
+
+    .admin-view.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-header {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .view-header h2 {
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .view-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
     }
 
     /* Dashboard Controls */
@@ -299,7 +381,7 @@
       background: var(--neon-blue-dim);
     }
 
-    /* Table */
+    /* Slots Table */
     .slot-table-wrap {
       border-radius: 12px;
       overflow: hidden;
@@ -315,21 +397,21 @@
     }
 
     thead th {
-      padding: 0.85rem 1rem;
+      padding: 0.85rem 0.9rem;
       font-family: 'Outfit', sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.03);
       border-bottom: 1px solid var(--border-glass);
     }
 
     tbody td {
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 0.9rem;
       border-bottom: 1px solid var(--border-glass);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       vertical-align: middle;
     }
 
@@ -345,10 +427,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      padding: 0.28rem 0.75rem;
+      padding: 0.26rem 0.7rem;
       border-radius: 9999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .badge-available {
@@ -363,9 +446,15 @@
       color: var(--red);
     }
 
+    .badge-gold {
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+    }
+
     .toggle-btn {
       min-height: 36px;
-      padding: 0.4rem 0.9rem;
+      padding: 0.4rem 0.85rem;
       border-radius: 9999px;
       font-family: 'Outfit', sans-serif;
       font-size: 0.78rem;
@@ -373,6 +462,12 @@
       cursor: pointer;
       transition: all 0.2s ease;
       border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .toggle-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .toggle-btn.to-booked {
@@ -410,6 +505,460 @@
       color: var(--text-muted);
     }
 
+    /* Quick-Select Genre Chips */
+    .genre-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .genre-chip {
+      min-height: 32px;
+      padding: 0.3rem 0.78rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .genre-chip:hover:not(:disabled) {
+      border-color: var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    .genre-chip.selected {
+      background: var(--gold-dim);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .genre-chip.is-custom::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+    }
+
+    .genre-chip:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Cover-Sized 3:4 Image Dropzone */
+    .games-form-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .games-form-layout {
+        grid-template-columns: 220px 1fr;
+        align-items: start;
+        gap: 1.5rem;
+      }
+    }
+
+    .dropzone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .cover-dropzone {
+      position: relative;
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      border: 2px dashed rgba(212, 175, 55, 0.42);
+      background: linear-gradient(160deg, rgba(11, 15, 25, 0.9) 0%, rgba(5, 5, 5, 0.95) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.15rem;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .cover-dropzone:hover,
+    .cover-dropzone.drag-over {
+      border-color: var(--neon-blue);
+      background: rgba(0, 210, 255, 0.08);
+    }
+
+    .cover-dropzone.has-preview {
+      border-style: solid;
+      border-color: var(--border-gold);
+    }
+
+    .cover-dropzone.is-locked {
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    .sr-only-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .dropzone-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--text-secondary);
+      z-index: 1;
+    }
+
+    .dropzone-icon-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .dropzone-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .dropzone-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .cover-preview-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
+    }
+
+    .cover-dropzone.has-preview .cover-preview-img {
+      display: block;
+    }
+
+    .cover-preview-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(5, 5, 5, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .cover-dropzone.has-preview .cover-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dropzone-lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--neon-blue);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .cover-dropzone.is-locked .dropzone-lock-overlay {
+      display: flex;
+    }
+
+    .dropzone-file-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upload-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Mobile-Friendly Existing Games Cards (No Horizontal Overflow) */
+    .admin-games-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .admin-game-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.75rem;
+      border-radius: 14px;
+      background: rgba(5, 5, 5, 0.6);
+      border: 1px solid var(--border-glass);
+      min-width: 0;
+    }
+
+    .admin-game-thumb-wrap {
+      width: 48px;
+      height: 64px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .admin-game-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .admin-game-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .admin-game-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .admin-game-genre {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .admin-game-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .admin-game-actions {
+      flex-shrink: 0;
+    }
+
+    .games-empty-card {
+      padding: 1.75rem 1rem;
+      text-align: center;
+      color: var(--text-secondary);
+      border-radius: 14px;
+      border: 1px dashed var(--border-glass);
+      background: rgba(5, 5, 5, 0.4);
+      font-size: 0.88rem;
+    }
+
+    /* Ready-to-Use Movies & Revenue Layout */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kpi-card {
+      padding: 1rem;
+      border-radius: 14px;
+      background: rgba(5, 5, 5, 0.58);
+      border: 1px solid var(--border-glass);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .kpi-label i {
+      color: var(--gold-primary);
+    }
+
+    .kpi-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .module-scaffold-box {
+      padding: 1.5rem 1.25rem;
+      border-radius: 14px;
+      border: 1px dashed var(--border-gold);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.07) 0%, rgba(5, 5, 5, 0.7) 100%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .module-scaffold-box i {
+      font-size: 1.75rem;
+      color: var(--gold-primary);
+    }
+
+    .module-scaffold-box p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+    }
+
+    /* Fixed Mobile-App Style Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: rgba(8, 11, 19, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border-glass);
+      padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+    }
+
+    .bottom-tab {
+      position: relative;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 0.5rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      color: var(--text-muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .bottom-tab i {
+      font-size: 1.15rem;
+    }
+
+    .bottom-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .bottom-tab.active {
+      color: var(--gold-primary);
+      background: var(--gold-dim);
+      border-color: var(--border-gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.16);
+    }
+
+    .bottom-tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 28%;
+      right: 28%;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold-primary);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -423,13 +972,16 @@
         <div class="brand-mark"><i class="fa-solid fa-crown"></i></div>
         <div>
           <span class="brand-title">Royal Arena Admin</span>
-          <span class="brand-sub">Single-Room Slot Manager</span>
+          <span class="brand-sub">Slot &amp; Games Manager</span>
         </div>
       </a>
 
-      <div style="display: flex; gap: 0.6rem; align-items: center;">
+      <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+        <a href="gaming.html" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-gamepad"></i> Gaming Page
+        </a>
         <a href="booking.html" class="btn btn-outline btn-sm">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Booking Page
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Booking Page
         </a>
         <button type="button" id="signOutBtn" class="btn btn-outline btn-sm hidden">
           <i class="fa-solid fa-right-from-bracket"></i> Sign Out
@@ -437,10 +989,10 @@
       </div>
     </div>
 
-    <!-- Config Warning (shown only if placeholders are not replaced yet) -->
+    <!-- Config / Protocol Notice -->
     <div id="configNotice" class="alert alert-info">
       <i class="fa-solid fa-circle-info"></i>
-      <span>Add your Firebase project config inside <strong>admin.html</strong> before signing in.</span>
+      <span>Add your Firebase project config inside <strong>assets/js/firebase-config.js</strong> before signing in.</span>
     </div>
 
     <!-- Loading Auth State -->
@@ -449,11 +1001,11 @@
       <p style="color: var(--text-secondary); font-size: 0.92rem;">Connecting to Royal Arena Firebase...</p>
     </div>
 
-    <!-- View 1: Admin Email/Password Sign-In -->
+    <!-- View: Admin Email/Password Sign-In -->
     <section id="loginCard" class="glass-card hidden" aria-label="Admin Sign In">
       <h1 style="font-size: 1.6rem; margin-bottom: 0.35rem;">Owner Sign In</h1>
       <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
-        Sign in with your Firebase Authentication admin email and password to manage daily slot availability.
+        Sign in with your Firebase Authentication admin email and password to manage daily slot availability and PS5 games.
       </p>
 
       <div id="loginError" class="alert alert-error">
@@ -477,97 +1029,248 @@
         </div>
 
         <button type="submit" id="loginSubmitBtn" class="btn btn-gold" style="width: 100%;">
-          <i class="fa-solid fa-shield-halved"></i> Sign In to Slot Manager
+          <i class="fa-solid fa-shield-halved"></i> Sign In to Admin Panel
         </button>
       </form>
     </section>
 
-    <!-- View 2: Authenticated Admin Slot Manager -->
-    <section id="dashboardCard" class="glass-card hidden" aria-label="Slot Availability Manager">
-      <div class="controls-row">
-        <div>
-          <label for="adminDatePicker" class="form-label" style="margin-bottom: 0.45rem;">
-            <i class="fa-regular fa-calendar"></i> Select Date
-          </label>
-          <input type="date" id="adminDatePicker" class="form-control" style="max-width: 220px;" />
+    <!-- Authenticated Isolated Section Views (Only ONE visible at a time) -->
+    <div id="dashboardCard" class="admin-views-shell hidden">
+      <!-- TAB 1: Bookings / Slots -->
+      <section id="view-slots" class="glass-card admin-view active" aria-label="Slot Availability Manager">
+        <div class="view-header">
+          <h2><i class="fa-regular fa-calendar-check" style="color: var(--gold-primary);"></i> Bookings &amp; Slot Blocking</h2>
+          <p>Toggle single-room time slots between Available and Booked for walk-ins or WhatsApp reservations.</p>
         </div>
 
-        <div>
-          <span class="form-label" style="margin-bottom: 0.45rem;">
-            <i class="fa-solid fa-bolt"></i> Quick Jump
-          </span>
-          <div class="quick-days">
-            <button type="button" class="quick-day-btn" data-offset="-1">Yesterday</button>
-            <button type="button" class="quick-day-btn active" data-offset="0">Today</button>
-            <button type="button" class="quick-day-btn" data-offset="1">Tomorrow</button>
-            <button type="button" class="quick-day-btn" data-offset="2">+2 Days</button>
+        <div class="controls-row">
+          <div>
+            <label for="adminDatePicker" class="form-label" style="margin-bottom: 0.45rem;">
+              <i class="fa-regular fa-calendar"></i> Select Date
+            </label>
+            <input type="date" id="adminDatePicker" class="form-control" style="max-width: 220px;" />
+          </div>
+
+          <div>
+            <span class="form-label" style="margin-bottom: 0.45rem;">
+              <i class="fa-solid fa-bolt"></i> Quick Jump
+            </span>
+            <div class="quick-days">
+              <button type="button" class="quick-day-btn" data-offset="-1">Yesterday</button>
+              <button type="button" class="quick-day-btn active" data-offset="0">Today</button>
+              <button type="button" class="quick-day-btn" data-offset="1">Tomorrow</button>
+              <button type="button" class="quick-day-btn" data-offset="2">+2 Days</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="dashStatusAlert" class="alert">
-        <i id="dashStatusIcon" class="fa-solid fa-circle-check"></i>
-        <span id="dashStatusText"></span>
-      </div>
-
-      <div class="slot-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Time Slot</th>
-              <th>Status</th>
-              <th class="text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody id="adminSlotsBody"></tbody>
-        </table>
-      </div>
-
-      <div class="bulk-actions">
-        <span id="adminUserLabel" class="admin-meta"></span>
-        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <button type="button" id="markAllAvailableBtn" class="btn btn-outline btn-sm">
-            <i class="fa-solid fa-check-double"></i> Set All Available
-          </button>
-          <button type="button" id="markAllBookedBtn" class="btn btn-outline btn-sm">
-            <i class="fa-solid fa-lock"></i> Set All Booked
-          </button>
+        <div id="dashStatusAlert" class="alert">
+          <i id="dashStatusIcon" class="fa-solid fa-circle-check"></i>
+          <span id="dashStatusText"></span>
         </div>
-      </div>
-    </section>
+
+        <div class="slot-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time Slot</th>
+                <th>Status</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminSlotsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="bulk-actions">
+          <span id="adminUserLabel" class="admin-meta"></span>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button type="button" id="markAllAvailableBtn" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-check-double"></i> Set All Available
+            </button>
+            <button type="button" id="markAllBookedBtn" class="btn btn-outline btn-sm">
+              <i class="fa-solid fa-lock"></i> Set All Booked
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Manage PS5 Games -->
+      <section id="view-games" class="glass-card admin-view" aria-label="Manage PS5 Games">
+        <div class="view-header">
+          <h2><i class="fa-solid fa-gamepad" style="color: var(--neon-blue);"></i> Manage PS5 Games</h2>
+          <p>Add new games with Cloudinary cover uploads or remove existing games from the Gaming page.</p>
+        </div>
+
+        <div id="gamesStatusAlert" class="alert">
+          <i id="gamesStatusIcon" class="fa-solid fa-circle-check"></i>
+          <span id="gamesStatusText"></span>
+        </div>
+
+        <form id="addGameForm" novalidate>
+          <div class="games-form-layout">
+            <!-- Cover-Sized 3:4 Image Dropzone -->
+            <div class="dropzone-col">
+              <div id="coverDropzone" class="cover-dropzone" tabindex="0" role="button" aria-label="Select or drop game cover image">
+                <input type="file" id="gameImageInput" class="sr-only-file" accept="image/*" />
+
+                <div class="dropzone-placeholder">
+                  <div class="dropzone-icon-ring">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                  </div>
+                  <span class="dropzone-title">Add Cover Art</span>
+                  <span class="dropzone-sub">Tap or drop 3:4 image<br />JPG, PNG, WebP (Max 5 MB)</span>
+                </div>
+
+                <img id="coverPreviewImg" class="cover-preview-img" alt="Selected game cover preview" />
+                <span class="cover-preview-pill"><i class="fa-solid fa-pen"></i> Change Cover</span>
+
+                <div id="dropzoneLockOverlay" class="dropzone-lock-overlay">
+                  <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 1.5rem;"></i>
+                  <span id="dropzoneLockText">Uploading...</span>
+                </div>
+              </div>
+              <span id="coverFileNameLabel" class="dropzone-file-meta">No file chosen</span>
+            </div>
+
+            <!-- Game Fields + Quick-Select Genre Chips -->
+            <div>
+              <div class="form-group">
+                <label for="gameNameInput" class="form-label">
+                  <i class="fa-solid fa-heading"></i> Game Name
+                </label>
+                <input type="text" id="gameNameInput" class="form-control" placeholder="e.g., Grand Theft Auto VI" required />
+              </div>
+
+              <div class="form-group">
+                <label for="gameGenreInput" class="form-label">
+                  <i class="fa-solid fa-tags"></i> Genre / Category
+                </label>
+                <input type="text" id="gameGenreInput" class="form-control" placeholder="Tap chips below or type custom genre" required />
+                <div id="genreChipsContainer" class="genre-chips-wrap" aria-label="Quick-select genres"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="gameBadgeSelect" class="form-label">
+                  <i class="fa-solid fa-certificate"></i> Badge
+                </label>
+                <select id="gameBadgeSelect" class="form-control">
+                  <option value="">None</option>
+                  <option value="New">New</option>
+                  <option value="Trending">Trending</option>
+                  <option value="Coming Soon">Coming Soon</option>
+                </select>
+              </div>
+
+              <div class="upload-action-stack">
+                <button type="submit" id="addGameBtn" class="btn btn-gold" style="width: 100%;">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Upload &amp; Add Game
+                </button>
+                <button type="button" id="cancelUploadBtn" class="btn btn-danger hidden" style="width: 100%;">
+                  <i class="fa-solid fa-xmark"></i> Cancel Upload
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div style="margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
+          <h3 style="font-size: 1.05rem;">Existing Games Library</h3>
+          <span id="gamesCountLabel" class="admin-meta">0 games</span>
+        </div>
+
+        <div id="adminGamesList" class="admin-games-list"></div>
+      </section>
+
+      <!-- TAB 3: Movies (Ready-to-Use Layout for Upcoming Movie Catalog Management) -->
+      <section id="view-movies" class="glass-card admin-view" aria-label="Movies Catalog Manager">
+        <div class="view-header">
+          <h2><i class="fa-solid fa-film" style="color: var(--gold-primary);"></i> Private Cinema &amp; Movies</h2>
+          <p>Upcoming workspace for managing Featured Movies and custom download requests.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="fa-solid fa-clapperboard"></i> Vault Status</div>
+            <div class="kpi-value">10 Titles</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="fa-solid fa-cloud-arrow-down"></i> Custom Queue</div>
+            <div class="kpi-value">Ready</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="fa-regular fa-clock"></i> Session Length</div>
+            <div class="kpi-value">2.5 Hrs</div>
+          </div>
+        </div>
+
+        <!-- [MANUAL EDIT] When ready to manage movies dynamically, connect this view to a "movies" Firestore collection -->
+        <div class="module-scaffold-box">
+          <i class="fa-solid fa-film"></i>
+          <h3>Movie Catalog Manager Ready</h3>
+          <p>
+            This dedicated view is isolated and ready to connect to a Firestore <code>movies</code> collection with poster uploads and custom download tracking.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 4: Revenue (Ready-to-Use Layout for Upcoming Daily Income Tracking) -->
+      <section id="view-revenue" class="glass-card admin-view" aria-label="Daily Revenue Tracker">
+        <div class="view-header">
+          <h2><i class="fa-solid fa-chart-line" style="color: var(--green);"></i> Daily Income &amp; Revenue</h2>
+          <p>Upcoming workspace for tracking daily PS5 gaming, private cinema, and birthday package earnings.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="fa-solid fa-coins"></i> Today's Revenue</div>
+            <div class="kpi-value">Rs. 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="fa-solid fa-gamepad"></i> Gaming Share</div>
+            <div class="kpi-value">0%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="fa-solid fa-cake-candles"></i> VIP Events</div>
+            <div class="kpi-value">0</div>
+          </div>
+        </div>
+
+        <!-- [MANUAL EDIT] When ready to track daily income, connect this view to a "revenue" Firestore collection -->
+        <div class="module-scaffold-box">
+          <i class="fa-solid fa-wallet"></i>
+          <h3>Daily Revenue Ledger Ready</h3>
+          <p>
+            This dedicated view is ready for logging walk-in payments, calculating daily totals in LKR, and reviewing lounge earnings.
+          </p>
+        </div>
+      </section>
+    </div>
   </div>
 
+  <!-- Fixed Mobile-App Style Bottom Navigation Bar (Visible only when signed in) -->
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Admin Sections">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-tab active" data-view="view-slots">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>Slots</span>
+      </button>
+      <button type="button" class="bottom-tab" data-view="view-games">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>Games</span>
+      </button>
+      <button type="button" class="bottom-tab" data-view="view-movies">
+        <i class="fa-solid fa-film"></i>
+        <span>Movies</span>
+      </button>
+      <button type="button" class="bottom-tab" data-view="view-revenue">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Revenue</span>
+      </button>
+    </div>
+  </nav>
+
   <script type="module">
-    /* ========================================================================
-       1. FIREBASE CONFIGURATION (Must match the project in assets/js/main.js)
-       Replace the placeholder strings below with your Firebase Console config.
-       ======================================================================== */
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCp9RDJnugNA3bA7jr7qoVMhvEGkI2IZQ4",
-      authDomain: "test-8c114.firebaseapp.com",
-      projectId: "test-8c114",
-      storageBucket: "test-8c114.firebasestorage.app",
-      messagingSenderId: "535506551928",
-      appId: "1:535506551928:web:9cbbd8ecd6ecb599fa998d"
-    };
-
-    
-
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
     const TIME_SLOTS = [
       "10:00 AM - 12:30 PM",
       "12:30 PM - 03:00 PM",
@@ -576,10 +1279,24 @@
       "08:00 PM - 10:30 PM"
     ];
 
+    const PRESET_GENRES = [
+      "Action",
+      "Racing",
+      "RPG",
+      "Adventure",
+      "Sports",
+      "Co-op",
+      "Horror",
+      "Shooter"
+    ];
+
+    const CUSTOM_GENRES_STORAGE_KEY = "royal_arena_custom_genres_v1";
+
     const configNotice = document.getElementById("configNotice");
     const authLoadingCard = document.getElementById("authLoadingCard");
     const loginCard = document.getElementById("loginCard");
     const dashboardCard = document.getElementById("dashboardCard");
+    const bottomNav = document.getElementById("bottomNav");
     const signOutBtn = document.getElementById("signOutBtn");
 
     const loginForm = document.getElementById("loginForm");
@@ -597,16 +1314,11 @@
     const markAllAvailableBtn = document.getElementById("markAllAvailableBtn");
     const markAllBookedBtn = document.getElementById("markAllBookedBtn");
 
-    const isConfigured =
-      FIREBASE_CONFIG.apiKey &&
-      FIREBASE_CONFIG.projectId &&
-      !FIREBASE_CONFIG.apiKey.includes("YOUR_") &&
-      !FIREBASE_CONFIG.projectId.includes("YOUR_");
-
-    if (!isConfigured) {
-      configNotice.classList.add("show");
+    function showFatalSetupState(message) {
       authLoadingCard.classList.add("hidden");
       loginCard.classList.remove("hidden");
+      configNotice.classList.add("show");
+      configNotice.querySelector("span").textContent = message;
       loginSubmitBtn.disabled = true;
     }
 
@@ -634,185 +1346,674 @@
       dashStatusAlert.classList.remove("show");
     }
 
-    if (isConfigured) {
-      const app = initializeApp(FIREBASE_CONFIG);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
+    function initBottomNavigation() {
+      const tabs = [...document.querySelectorAll(".bottom-tab")];
+      const views = [...document.querySelectorAll(".admin-view")];
 
-      let currentBookedSet = new Set();
-      let isSaving = false;
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetId = tab.dataset.view;
 
-      datePicker.value = getDateISOByOffset(0);
+          tabs.forEach((t) => t.classList.toggle("active", t === tab));
+          views.forEach((v) => v.classList.toggle("active", v.id === targetId));
 
-      function syncQuickDayActive() {
-        const val = datePicker.value;
-        quickDayBtns.forEach((btn) => {
-          const offset = Number(btn.dataset.offset);
-          btn.classList.toggle("active", getDateISOByOffset(offset) === val);
+          window.scrollTo({ top: 0, behavior: "instant" });
         });
-      }
+      });
+    }
 
-      function renderSlotsTable() {
-        adminSlotsBody.innerHTML = "";
+    initBottomNavigation();
 
-        TIME_SLOTS.forEach((slot) => {
-          const isBooked = currentBookedSet.has(slot);
-          const tr = document.createElement("tr");
+    if (window.location.protocol === "file:") {
+      showFatalSetupState(
+        "Opened via file:// — Please open admin.html using VS Code Live Server (http://localhost) or your live HTTPS website."
+      );
+    } else {
+      startAdminPanel();
+    }
 
-          tr.innerHTML = `
-            <td style="font-weight: 600;">${slot}</td>
-            <td>
-              <span class="badge ${isBooked ? "badge-booked" : "badge-available"}">
-                <i class="fa-solid ${isBooked ? "fa-lock" : "fa-check"}"></i>
-                ${isBooked ? "Booked" : "Available"}
-              </span>
-            </td>
-            <td class="text-right">
-              <button
-                type="button"
-                class="toggle-btn ${isBooked ? "to-available" : "to-booked"}"
-                ${isSaving ? "disabled" : ""}
-              >
-                ${isBooked ? "Mark Available" : "Mark Booked"}
-              </button>
-            </td>
+    async function startAdminPanel() {
+      let authResolved = false;
+
+      const authTimeout = setTimeout(() => {
+        if (!authResolved) {
+          authLoadingCard.classList.add("hidden");
+          loginCard.classList.remove("hidden");
+          loginErrorText.textContent =
+            "Firebase took too long to respond. Check your internet connection and assets/js/firebase-config.js.";
+          loginError.classList.add("show");
+        }
+      }, 8000);
+
+      try {
+        const [configMod, gamesServiceMod, authMod, fsMod] = await Promise.all([
+          import("./assets/js/firebase-config.js"),
+          import("./assets/js/games-service.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+
+        const { getFirebaseServices, isFirebaseConfigured } = configMod;
+        const { subscribeToGames, addGame, deleteGame } = gamesServiceMod;
+
+        if (!isFirebaseConfigured()) {
+          authResolved = true;
+          clearTimeout(authTimeout);
+          showFatalSetupState(
+            "Add your Firebase project config inside assets/js/firebase-config.js before signing in."
+          );
+          return;
+        }
+
+        const { auth, db } = getFirebaseServices();
+
+        let currentBookedSet = new Set();
+        let isSaving = false;
+        let unsubscribeAdminGames = null;
+        let gamesManagerInitialized = false;
+
+        datePicker.value = getDateISOByOffset(0);
+
+        function syncQuickDayActive() {
+          const val = datePicker.value;
+          quickDayBtns.forEach((btn) => {
+            const offset = Number(btn.dataset.offset);
+            btn.classList.toggle("active", getDateISOByOffset(offset) === val);
+          });
+        }
+
+        function renderSlotsTable() {
+          adminSlotsBody.innerHTML = "";
+
+          TIME_SLOTS.forEach((slot) => {
+            const isBooked = currentBookedSet.has(slot);
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = `
+              <td style="font-weight: 600;">${slot}</td>
+              <td>
+                <span class="badge ${isBooked ? "badge-booked" : "badge-available"}">
+                  <i class="fa-solid ${isBooked ? "fa-lock" : "fa-check"}"></i>
+                  ${isBooked ? "Booked" : "Available"}
+                </span>
+              </td>
+              <td class="text-right">
+                <button
+                  type="button"
+                  class="toggle-btn ${isBooked ? "to-available" : "to-booked"}"
+                  ${isSaving ? "disabled" : ""}
+                >
+                  ${isBooked ? "Mark Available" : "Mark Booked"}
+                </button>
+              </td>
+            `;
+
+            tr.querySelector(".toggle-btn").addEventListener("click", async () => {
+              if (isSaving) return;
+              const nextSet = new Set(currentBookedSet);
+              if (isBooked) nextSet.delete(slot);
+              else nextSet.add(slot);
+              await saveSlotsForDate(datePicker.value, nextSet);
+            });
+
+            adminSlotsBody.appendChild(tr);
+          });
+        }
+
+        async function loadSlotsForDate(isoDate) {
+          if (!isoDate) return;
+          hideDashAlert();
+          syncQuickDayActive();
+
+          adminSlotsBody.innerHTML = `
+            <tr>
+              <td colspan="3" style="text-align: center; color: var(--text-secondary); padding: 1.5rem;">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Loading slots for ${isoDate}...
+              </td>
+            </tr>
           `;
 
-          const toggleBtn = tr.querySelector(".toggle-btn");
-          toggleBtn.addEventListener("click", async () => {
-            if (isSaving) return;
-            const nextSet = new Set(currentBookedSet);
-            if (isBooked) nextSet.delete(slot);
-            else nextSet.add(slot);
-            await saveSlotsForDate(datePicker.value, nextSet);
-          });
-
-          adminSlotsBody.appendChild(tr);
-        });
-      }
-
-      async function loadSlotsForDate(isoDate) {
-        if (!isoDate) return;
-        hideDashAlert();
-        syncQuickDayActive();
-
-        adminSlotsBody.innerHTML = `
-          <tr>
-            <td colspan="3" style="text-align: center; color: var(--text-secondary); padding: 1.5rem;">
-              <i class="fa-solid fa-circle-notch fa-spin"></i> Loading slots for ${isoDate}...
-            </td>
-          </tr>
-        `;
-
-        try {
-          const snap = await getDoc(doc(db, "availability", isoDate));
-          if (!snap.exists()) {
+          try {
+            const snap = await fsMod.getDoc(fsMod.doc(db, "availability", isoDate));
+            if (!snap.exists()) {
+              currentBookedSet = new Set();
+            } else {
+              const data = snap.data();
+              const list = Array.isArray(data?.bookedSlots) ? data.bookedSlots : [];
+              currentBookedSet = new Set(list.filter((s) => TIME_SLOTS.includes(s)));
+            }
+            renderSlotsTable();
+          } catch (err) {
+            console.error(err);
             currentBookedSet = new Set();
-          } else {
-            const data = snap.data();
-            const list = Array.isArray(data?.bookedSlots) ? data.bookedSlots : [];
-            currentBookedSet = new Set(list.filter((s) => TIME_SLOTS.includes(s)));
+            renderSlotsTable();
+            showDashAlert("error", "Could not load Firestore slots. Check your connection or security rules.");
           }
+        }
+
+        async function saveSlotsForDate(isoDate, nextSet) {
+          if (!isoDate || isSaving) return;
+          isSaving = true;
           renderSlotsTable();
-        } catch (err) {
-          console.error(err);
-          currentBookedSet = new Set();
-          renderSlotsTable();
-          showDashAlert("error", "Could not load Firestore slots. Check your connection or security rules.");
+
+          const orderedBooked = TIME_SLOTS.filter((s) => nextSet.has(s));
+
+          try {
+            await fsMod.setDoc(
+              fsMod.doc(db, "availability", isoDate),
+              {
+                bookedSlots: orderedBooked,
+                updatedAt: fsMod.serverTimestamp()
+              },
+              { merge: true }
+            );
+            currentBookedSet = nextSet;
+            showDashAlert("success", `Saved schedule for ${isoDate} (${orderedBooked.length} booked).`);
+          } catch (err) {
+            console.error(err);
+            showDashAlert("error", "Save failed. Make sure you are signed in and Firestore rules allow admin writes.");
+          } finally {
+            isSaving = false;
+            renderSlotsTable();
+          }
         }
-      }
 
-      async function saveSlotsForDate(isoDate, nextSet) {
-        if (!isoDate || isSaving) return;
-        isSaving = true;
-        renderSlotsTable();
+        function initAdminGamesManager() {
+          const addGameForm = document.getElementById("addGameForm");
+          const gameNameInput = document.getElementById("gameNameInput");
+          const gameGenreInput = document.getElementById("gameGenreInput");
+          const genreChipsContainer = document.getElementById("genreChipsContainer");
+          const gameBadgeSelect = document.getElementById("gameBadgeSelect");
+          const gameImageInput = document.getElementById("gameImageInput");
+          const coverDropzone = document.getElementById("coverDropzone");
+          const coverPreviewImg = document.getElementById("coverPreviewImg");
+          const coverFileNameLabel = document.getElementById("coverFileNameLabel");
+          const dropzoneLockText = document.getElementById("dropzoneLockText");
+          const addGameBtn = document.getElementById("addGameBtn");
+          const cancelUploadBtn = document.getElementById("cancelUploadBtn");
+          const adminGamesList = document.getElementById("adminGamesList");
+          const gamesCountLabel = document.getElementById("gamesCountLabel");
+          const gamesStatusAlert = document.getElementById("gamesStatusAlert");
+          const gamesStatusIcon = document.getElementById("gamesStatusIcon");
+          const gamesStatusText = document.getElementById("gamesStatusText");
 
-        const orderedBooked = TIME_SLOTS.filter((s) => nextSet.has(s));
+          if (!addGameForm) return;
 
-        try {
-          await setDoc(
-            doc(db, "availability", isoDate),
-            {
-              bookedSlots: orderedBooked,
-              updatedAt: serverTimestamp()
-            },
-            { merge: true }
-          );
-          currentBookedSet = nextSet;
-          showDashAlert("success", `Saved schedule for ${isoDate} (${orderedBooked.length} booked).`);
-        } catch (err) {
-          console.error(err);
-          showDashAlert("error", "Save failed. Make sure you are signed in and Firestore rules allow admin writes.");
-        } finally {
-          isSaving = false;
-          renderSlotsTable();
+          let selectedImageFile = null;
+          let previewObjectUrl = null;
+          let uploadAbortController = null;
+          let isUploading = false;
+
+          function showGamesAlert(type, message) {
+            const cls =
+              type === "error"
+                ? "alert-error"
+                : type === "info"
+                ? "alert-info"
+                : "alert-success";
+            const icon =
+              type === "error"
+                ? "fa-circle-exclamation"
+                : type === "info"
+                ? "fa-circle-info"
+                : "fa-circle-check";
+
+            gamesStatusAlert.className = `alert show ${cls}`;
+            gamesStatusIcon.className = `fa-solid ${icon}`;
+            gamesStatusText.textContent = message;
+          }
+
+          function hideGamesAlert() {
+            gamesStatusAlert.classList.remove("show");
+          }
+
+          function loadCustomGenres() {
+            try {
+              const raw = localStorage.getItem(CUSTOM_GENRES_STORAGE_KEY);
+              const parsed = JSON.parse(raw || "[]");
+              return Array.isArray(parsed)
+                ? parsed.filter((g) => typeof g === "string" && g.trim().length > 0)
+                : [];
+            } catch (_) {
+              return [];
+            }
+          }
+
+          function saveCustomGenresFromInput(rawText) {
+            const existingCustom = loadCustomGenres();
+            const presetLower = new Set(PRESET_GENRES.map((g) => g.toLowerCase()));
+            const customLower = new Set(existingCustom.map((g) => g.toLowerCase()));
+
+            String(rawText || "")
+              .split(",")
+              .map((part) => part.trim())
+              .filter(Boolean)
+              .forEach((genre) => {
+                const lower = genre.toLowerCase();
+                if (!presetLower.has(lower) && !customLower.has(lower)) {
+                  existingCustom.push(genre);
+                  customLower.add(lower);
+                }
+              });
+
+            try {
+              localStorage.setItem(CUSTOM_GENRES_STORAGE_KEY, JSON.stringify(existingCustom.slice(-15)));
+            } catch (_) {
+              // Ignore storage quota errors
+            }
+          }
+
+          function getActiveGenresList() {
+            return gameGenreInput.value
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean);
+          }
+
+          function renderGenreChips() {
+            if (!genreChipsContainer) return;
+            const customGenres = loadCustomGenres();
+            const activeLower = new Set(getActiveGenresList().map((g) => g.toLowerCase()));
+
+            genreChipsContainer.innerHTML = "";
+
+            const allChips = [
+              ...PRESET_GENRES.map((name) => ({ name, isCustom: false })),
+              ...customGenres.map((name) => ({ name, isCustom: true }))
+            ];
+
+            allChips.forEach(({ name, isCustom }) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = `genre-chip${activeLower.has(name.toLowerCase()) ? " selected" : ""}${
+                isCustom ? " is-custom" : ""
+              }`;
+              btn.disabled = isUploading;
+              btn.textContent = name;
+
+              btn.addEventListener("click", () => {
+                if (isUploading) return;
+                const current = getActiveGenresList();
+                const idx = current.findIndex((item) => item.toLowerCase() === name.toLowerCase());
+
+                if (idx >= 0) {
+                  current.splice(idx, 1);
+                } else {
+                  current.push(name);
+                }
+
+                gameGenreInput.value = current.join(", ");
+                renderGenreChips();
+              });
+
+              genreChipsContainer.appendChild(btn);
+            });
+          }
+
+          function clearDropzone() {
+            selectedImageFile = null;
+            gameImageInput.value = "";
+            if (previewObjectUrl) {
+              URL.revokeObjectURL(previewObjectUrl);
+              previewObjectUrl = null;
+            }
+            coverPreviewImg.removeAttribute("src");
+            coverDropzone.classList.remove("has-preview");
+            coverFileNameLabel.textContent = "No file chosen";
+          }
+
+          function handleSelectedFile(file) {
+            if (!file || isUploading) return;
+
+            if (!file.type || !file.type.startsWith("image/")) {
+              showGamesAlert("error", "Please select a valid image file (JPG, PNG, or WebP).");
+              clearDropzone();
+              return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+              showGamesAlert("error", "Cover image must be under 5 MB.");
+              clearDropzone();
+              return;
+            }
+
+            hideGamesAlert();
+            selectedImageFile = file;
+
+            if (previewObjectUrl) {
+              URL.revokeObjectURL(previewObjectUrl);
+            }
+            previewObjectUrl = URL.createObjectURL(file);
+            coverPreviewImg.src = previewObjectUrl;
+            coverDropzone.classList.add("has-preview");
+
+            const sizeKB = Math.round(file.size / 1024);
+            coverFileNameLabel.textContent = `${file.name} (${sizeKB} KB)`;
+          }
+
+          function setUploadLockState(locked, statusText = "Uploading...") {
+            isUploading = locked;
+            gameNameInput.disabled = locked;
+            gameGenreInput.disabled = locked;
+            gameBadgeSelect.disabled = locked;
+            gameImageInput.disabled = locked;
+            addGameBtn.disabled = locked;
+
+            coverDropzone.classList.toggle("is-locked", locked);
+            dropzoneLockText.textContent = statusText;
+            cancelUploadBtn.classList.toggle("hidden", !locked);
+
+            renderGenreChips();
+
+            if (!locked) {
+              addGameBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload &amp; Add Game';
+            }
+          }
+
+          if (!unsubscribeAdminGames) {
+            unsubscribeAdminGames = subscribeToGames(
+              (games) => {
+                adminGamesList.innerHTML = "";
+                gamesCountLabel.textContent = `${games.length} ${games.length === 1 ? "game" : "games"}`;
+
+                if (!games.length) {
+                  const emptyBox = document.createElement("div");
+                  emptyBox.className = "games-empty-card";
+                  emptyBox.textContent = "No games added yet.";
+                  adminGamesList.appendChild(emptyBox);
+                  return;
+                }
+
+                const fragment = document.createDocumentFragment();
+
+                games.forEach((game) => {
+                  const card = document.createElement("article");
+                  card.className = "admin-game-card";
+
+                  const thumbWrap = document.createElement("div");
+                  thumbWrap.className = "admin-game-thumb-wrap";
+
+                  if (/^https?:\/\//i.test(game.imageUrl)) {
+                    const thumb = document.createElement("img");
+                    thumb.className = "admin-game-thumb";
+                    thumb.src = game.imageUrl;
+                    thumb.alt = game.name;
+                    thumb.loading = "lazy";
+                    thumb.addEventListener("error", () => {
+                      thumb.remove();
+                      const fallbackIcon = document.createElement("i");
+                      fallbackIcon.className = "fa-solid fa-gamepad";
+                      thumbWrap.appendChild(fallbackIcon);
+                    });
+                    thumbWrap.appendChild(thumb);
+                  } else {
+                    const fallbackIcon = document.createElement("i");
+                    fallbackIcon.className = "fa-solid fa-gamepad";
+                    thumbWrap.appendChild(fallbackIcon);
+                  }
+
+                  const infoCol = document.createElement("div");
+                  infoCol.className = "admin-game-info";
+
+                  const nameEl = document.createElement("div");
+                  nameEl.className = "admin-game-name";
+                  nameEl.textContent = game.name;
+
+                  const genreEl = document.createElement("div");
+                  genreEl.className = "admin-game-genre";
+                  genreEl.textContent = game.genre;
+
+                  infoCol.appendChild(nameEl);
+                  infoCol.appendChild(genreEl);
+
+                  if (game.badge) {
+                    const metaRow = document.createElement("div");
+                    metaRow.className = "admin-game-meta";
+
+                    const badgeSpan = document.createElement("span");
+                    badgeSpan.className = "badge badge-gold";
+                    badgeSpan.textContent = game.badge;
+
+                    metaRow.appendChild(badgeSpan);
+                    infoCol.appendChild(metaRow);
+                  }
+
+                  const actionCol = document.createElement("div");
+                  actionCol.className = "admin-game-actions";
+
+                  const delBtn = document.createElement("button");
+                  delBtn.type = "button";
+                  delBtn.className = "toggle-btn to-booked";
+                  delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Remove';
+
+                  delBtn.addEventListener("click", async () => {
+                    if (!auth.currentUser) {
+                      showGamesAlert("error", "Admin sign-in required.");
+                      return;
+                    }
+
+                    if (!window.confirm(`Remove "${game.name}" from the Gaming page?`)) return;
+
+                    delBtn.disabled = true;
+                    delBtn.textContent = "Removing...";
+
+                    try {
+                      await deleteGame(game.id);
+                      showGamesAlert("success", `"${game.name}" removed.`);
+                    } catch (err) {
+                      showGamesAlert("error", err.message || "Could not remove game.");
+                      delBtn.disabled = false;
+                      delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Remove';
+                    }
+                  });
+
+                  actionCol.appendChild(delBtn);
+
+                  card.appendChild(thumbWrap);
+                  card.appendChild(infoCol);
+                  card.appendChild(actionCol);
+                  fragment.appendChild(card);
+                });
+
+                adminGamesList.appendChild(fragment);
+              },
+              (err) => {
+                showGamesAlert("error", err.message || "Could not load games from Firestore.");
+              }
+            );
+          }
+
+          if (!gamesManagerInitialized) {
+            gamesManagerInitialized = true;
+            renderGenreChips();
+
+            gameGenreInput.addEventListener("input", renderGenreChips);
+
+            coverDropzone.addEventListener("click", () => {
+              if (!isUploading) gameImageInput.click();
+            });
+
+            coverDropzone.addEventListener("keydown", (e) => {
+              if ((e.key === "Enter" || e.key === " ") && !isUploading) {
+                e.preventDefault();
+                gameImageInput.click();
+              }
+            });
+
+            coverDropzone.addEventListener("dragover", (e) => {
+              if (isUploading) return;
+              e.preventDefault();
+              coverDropzone.classList.add("drag-over");
+            });
+
+            coverDropzone.addEventListener("dragleave", () => {
+              coverDropzone.classList.remove("drag-over");
+            });
+
+            coverDropzone.addEventListener("drop", (e) => {
+              e.preventDefault();
+              coverDropzone.classList.remove("drag-over");
+              if (isUploading) return;
+              const droppedFile = e.dataTransfer?.files?.[0];
+              if (droppedFile) handleSelectedFile(droppedFile);
+            });
+
+            gameImageInput.addEventListener("change", () => {
+              const file = gameImageInput.files?.[0];
+              if (file) handleSelectedFile(file);
+            });
+
+            cancelUploadBtn.addEventListener("click", () => {
+              if (uploadAbortController) {
+                uploadAbortController.abort();
+              }
+            });
+
+            addGameForm.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              if (isUploading) return;
+
+              hideGamesAlert();
+
+              const cleanName = gameNameInput.value.trim();
+              const cleanGenre = gameGenreInput.value.trim();
+
+              if (!cleanName || !cleanGenre) {
+                showGamesAlert("error", "Please enter both Game Name and Genre / Category.");
+                return;
+              }
+
+              if (!selectedImageFile) {
+                showGamesAlert("error", "Please select or drop a cover image first.");
+                return;
+              }
+
+              uploadAbortController = new AbortController();
+              setUploadLockState(true, "Uploading Cover...");
+
+              try {
+                await addGame(
+                  {
+                    name: cleanName,
+                    genre: cleanGenre,
+                    badge: gameBadgeSelect.value,
+                    imageFile: selectedImageFile
+                  },
+                  (statusText) => {
+                    dropzoneLockText.textContent = statusText;
+                    addGameBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> ${statusText}`;
+                  },
+                  uploadAbortController.signal
+                );
+
+                saveCustomGenresFromInput(cleanGenre);
+                addGameForm.reset();
+                clearDropzone();
+                renderGenreChips();
+                showGamesAlert("success", "Game uploaded and published to Gaming page.");
+              } catch (err) {
+                if (err?.name === "AbortError") {
+                  clearDropzone();
+                  showGamesAlert("info", "Upload cancelled. Dropzone unlocked.");
+                } else {
+                  showGamesAlert("error", err.message || "Failed to add game.");
+                }
+              } finally {
+                uploadAbortController = null;
+                setUploadLockState(false);
+              }
+            });
+          }
         }
-      }
 
-      // Auth Observer
-      onAuthStateChanged(auth, (user) => {
-        authLoadingCard.classList.add("hidden");
+        authMod.onAuthStateChanged(
+          auth,
+          (user) => {
+            authResolved = true;
+            clearTimeout(authTimeout);
+            authLoadingCard.classList.add("hidden");
 
-        if (user) {
-          loginCard.classList.add("hidden");
-          dashboardCard.classList.remove("hidden");
-          signOutBtn.classList.remove("hidden");
-          adminUserLabel.textContent = `Signed in as ${user.email}`;
-          loadSlotsForDate(datePicker.value);
-        } else {
-          dashboardCard.classList.add("hidden");
-          signOutBtn.classList.add("hidden");
-          loginCard.classList.remove("hidden");
-        }
-      });
+            if (user) {
+              document.body.classList.add("is-authenticated");
+              loginCard.classList.add("hidden");
+              dashboardCard.classList.remove("hidden");
+              bottomNav.classList.remove("hidden");
+              signOutBtn.classList.remove("hidden");
+              adminUserLabel.textContent = `Signed in as ${user.email}`;
+              loadSlotsForDate(datePicker.value);
+              initAdminGamesManager();
+            } else {
+              document.body.classList.remove("is-authenticated");
+              if (unsubscribeAdminGames) {
+                unsubscribeAdminGames();
+                unsubscribeAdminGames = null;
+              }
+              dashboardCard.classList.add("hidden");
+              bottomNav.classList.add("hidden");
+              signOutBtn.classList.add("hidden");
+              loginCard.classList.remove("hidden");
+            }
+          },
+          (err) => {
+            authResolved = true;
+            clearTimeout(authTimeout);
+            console.error(err);
+            showFatalSetupState(`Firebase Auth error: ${err.message}`);
+          }
+        );
 
-      // Sign-In Form Handler
-      loginForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        loginError.classList.remove("show");
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          loginError.classList.remove("show");
 
-        const email = document.getElementById("adminEmail").value.trim();
-        const password = document.getElementById("adminPassword").value;
+          const email = document.getElementById("adminEmail").value.trim();
+          const password = document.getElementById("adminPassword").value;
 
-        loginSubmitBtn.disabled = true;
-        loginSubmitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Signing In...';
+          loginSubmitBtn.disabled = true;
+          loginSubmitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Signing In...';
 
-        try {
-          await signInWithEmailAndPassword(auth, email, password);
-        } catch (err) {
-          console.error(err);
-          loginErrorText.textContent =
-            err.code === "auth/invalid-credential" || err.code === "auth/wrong-password"
-              ? "Incorrect email or password."
-              : "Sign-in failed. Verify your Firebase Auth settings.";
-          loginError.classList.add("show");
-        } finally {
-          loginSubmitBtn.disabled = false;
-          loginSubmitBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Sign In to Slot Manager';
-        }
-      });
+          try {
+            await authMod.signInWithEmailAndPassword(auth, email, password);
+          } catch (err) {
+            console.error(err);
+            loginErrorText.textContent =
+              err.code === "auth/invalid-credential" || err.code === "auth/wrong-password"
+                ? "Incorrect email or password."
+                : `Sign-in failed (${err.code || err.message}).`;
+            loginError.classList.add("show");
+          } finally {
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Sign In to Admin Panel';
+          }
+        });
 
-      signOutBtn.addEventListener("click", () => signOut(auth));
+        signOutBtn.addEventListener("click", () => authMod.signOut(auth));
 
-      datePicker.addEventListener("change", () => {
-        loadSlotsForDate(datePicker.value);
-      });
-
-      quickDayBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const offset = Number(btn.dataset.offset);
-          datePicker.value = getDateISOByOffset(offset);
+        datePicker.addEventListener("change", () => {
           loadSlotsForDate(datePicker.value);
         });
-      });
 
-      markAllAvailableBtn.addEventListener("click", () => {
-        saveSlotsForDate(datePicker.value, new Set());
-      });
+        quickDayBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const offset = Number(btn.dataset.offset);
+            datePicker.value = getDateISOByOffset(offset);
+            loadSlotsForDate(datePicker.value);
+          });
+        });
 
-      markAllBookedBtn.addEventListener("click", () => {
-        saveSlotsForDate(datePicker.value, new Set(TIME_SLOTS));
-      });
+        markAllAvailableBtn.addEventListener("click", () => {
+          saveSlotsForDate(datePicker.value, new Set());
+        });
+
+        markAllBookedBtn.addEventListener("click", () => {
+          saveSlotsForDate(datePicker.value, new Set(TIME_SLOTS));
+        });
+      } catch (err) {
+        authResolved = true;
+        clearTimeout(authTimeout);
+        console.error(err);
+        showFatalSetupState(`Could not load Admin modules: ${err.message}`);
+      }
     }
   </script>
 </body>
